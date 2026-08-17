@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Personas & Sueños Profesionales | C# MVC</title>
+    <meta name="description" content="Sistema de gestión de personas y profesiones de ensueño desarrollado con C# MVC, ASP.NET Core, SQLite, HTML5, CSS3 y JavaScript.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>DreamDB</h2>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Panel Principal</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-persons">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Personas & Sueños</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-stats">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Profesiones Destacadas</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Hero Welcome Section with Central Registration Form -->
+            <section class="hero-welcome-section glass-card" id="hero-welcome-section">
+                <div class="hero-header">
+                    <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> Bienvenido al Panel Principal</span>
+                    <h1 class="hero-title" id="page-heading">Gestión de Personas & <span class="gradient-text">Sueños Profesionales</span></h1>
+                    <p class="hero-subtitle" id="page-subheading">Registra y descubre las aspiraciones de futuro en una plataforma rápida, interactiva y respaldada por C# .NET 10 & SQLite.</p>
+                </div>
+
+                <!-- Central Registration Form Card -->
+                <div class="quick-register-container">
+                    <div class="quick-register-card">
+                        <div class="quick-card-title">
+                            <div class="icon-circle"><i class="fa-solid fa-user-astronaut"></i></div>
+                            <div>
+                                <h2>Agregar Registro Directo</h2>
+                                <p>Ingresa los datos para registrar a una persona y su profesión soñada</p>
+                            </div>
+                        </div>
+
+                        <form id="hero-quick-form" class="quick-form-grid">
+                            <div class="form-group-inline">
+                                <label for="hero-first-name"><i class="fa-solid fa-user"></i> Nombre(s)</label>
+                                <input type="text" id="hero-first-name" placeholder="Ej. Carlos Eduardo" required maxlength="100">
+                            </div>
+
+                            <div class="form-group-inline">
+                                <label for="hero-last-name"><i class="fa-solid fa-id-card"></i> Apellido(s)</label>
+                                <input type="text" id="hero-last-name" placeholder="Ej. Gómez Mendoza" required maxlength="100">
+                            </div>
+
+                            <div class="form-group-inline">
+                                <label for="hero-dream-profession"><i class="fa-solid fa-rocket"></i> ¿Qué quiere ser de grande?</label>
+                                <input type="text" id="hero-dream-profession" placeholder="Ej. Desarrollador, Médico..." required maxlength="150">
+                            </div>
+
+                            <div class="form-group-inline btn-container">
+                                <button type="submit" class="btn btn-primary btn-hero-submit" id="btn-hero-save">
+                                    <i class="fa-solid fa-plus-circle"></i>
+                                    <span>Guardar Registro</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Grid Cards -->
+            <section class="stats-grid" id="stats-grid-section">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon icon-purple">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Registrados</span>
+                        <h3 class="stat-value" id="stat-total-persons">0</h3>
+                        <span class="stat-meta"><i class="fa-solid fa-shield-check"></i> Base de datos en C#</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-card">
+                    <div class="stat-icon icon-cyan">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Profesiones Únicas</span>
+                        <h3 class="stat-value" id="stat-unique-professions">0</h3>
+                        <span class="stat-meta"><i class="fa-solid fa-sparkles"></i> Sueños de futuro</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-card">
+                    <div class="stat-icon icon-pink">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Último Registro</span>
+                        <h3 class="stat-value-sm" id="stat-latest-person">Ninguno</h3>
+                        <span class="stat-meta" id="stat-latest-time">Esperando datos</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Interactive Table & Filter Section -->
+            <section class="content-section glass-card" id="persons-table-section">
+                <div class="section-title-bar">
+                    <div>
+                        <h2><i class="fa-solid fa-users"></i> Directorio de Registros</h2>
+                        <p>Consulta y gestiona las personas registradas y sus sueños de futuro</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-open-modal">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Registrar Persona</span>
+                    </button>
+                </div>
+
+                <div class="table-header">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="search-input" placeholder="Buscar por nombre, apellido o profesión...">
+                        <button id="btn-clear-search" class="btn-icon" title="Limpiar búsqueda" style="display:none;">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="filter-box">
+                        <label for="filter-profession"><i class="fa-solid fa-filter"></i> Filtrar Profesión:</label>
+                        <select id="filter-profession">
+                            <option value="">Todas las profesiones</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div class="table-container">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th># ID</th>
+                                <th>Nombre Completo</th>
+                                <th>Apellidos</th>
+                                <th>¿Qué quiere ser de grande?</th>
+                                <th>Fecha Registro</th>
+                                <th class="text-right">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="persons-table-body">
+                            <!-- Inyectado dinámicamente con JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty state placeholder -->
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <i class="fa-solid fa-user-slash"></i>
+                    <h3>No se encontraron personas registradas</h3>
+                    <p>Sé el primero en registrar a alguien con su profesión de ensueño.</p>
+                    <button class="btn btn-secondary" onclick="document.getElementById('hero-first-name').focus(); window.scrollTo({top:0, behavior:'smooth'});">
+                        <i class="fa-solid fa-plus"></i> Agregar Registro Directo
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Form (Crear / Editar Persona) -->
+    <div class="modal-overlay" id="person-modal">
+        <div class="modal-content glass-card animate-pop">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-user-pen" id="modal-icon"></i>
+                    <h2 id="modal-title-text">Registrar Nueva Persona</h2>
+                </div>
+                <button class="modal-close" id="btn-close-modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="person-form">
+                <input type="hidden" id="person-id" value="">
+
+                <div class="form-group">
+                    <label for="first-name">
+                        <i class="fa-solid fa-user"></i> Nombre(s) Completo:
+                    </label>
+                    <input type="text" id="first-name" placeholder="Ej. Carlos Eduardo" required maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="last-name">
+                        <i class="fa-solid fa-id-card"></i> Apellido(s):
+                    </label>
+                    <input type="text" id="last-name" placeholder="Ej. Gómez Mendoza" required maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="dream-profession">
+                        <i class="fa-solid fa-rocket"></i> ¿Qué quiere ser de grande? (Profesión):
+                    </label>
+                    <input type="text" id="dream-profession" placeholder="Ej. Astronauta, Desarrollador de Software, Médico..." required maxlength="150">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="btn-cancel-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-person">
+                        <i class="fa-solid fa-floppy-disk"></i> Guardar Registro
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Contenedor de Anuncios Popups Intercalados ("GANASTE ----") -->
+    <div class="ads-container" id="ads-container"></div>
+
+    <!-- Pantalla Completa: INFORMACIÓN COMPROMETIDA & CONTADOR 8 MINUTOS -->
+    <div class="threat-overlay" id="threat-overlay" style="display: none;">
+        <div class="threat-card glitch-border">
+            <div class="threat-header">
+                <div class="threat-badge"><i class="fa-solid fa-triangle-exclamation"></i> ALERTA MÁXIMA DE SEGURIDAD</div>
+                <h1 class="threat-title">⚠️ ¡SISTEMA INTERCEPTADO! ⚠️</h1>
+            </div>
+
+            <div class="threat-body">
+                <div class="threat-message-box">
+                    <p class="threat-message">
+                        TODA TU INFORMACIÓN HA SIDO COMPROMETIDA, PARA QUE TU INFORMACIÓN SEA SEGURA, BUSCA EL CÓDIGO DE SEGURIDAD
+                    </p>
+                </div>
+
+                <div class="timer-container">
+                    <span class="timer-label"><i class="fa-solid fa-clock-rotate-left"></i> TIEMPO RESTANTE DE BLOQUEO PERMANENTE:</span>
+                    <div class="timer-display" id="threat-timer-display">08:00</div>
+                    <div class="penalty-badge" id="penalty-badge" style="display: none;">-30 SEGUNDOS</div>
+                </div>
+
+                <div class="security-code-box">
+                    <label for="security-code-input"><i class="fa-solid fa-key"></i> INGRESA EL CÓDIGO DE SEGURIDAD:</label>
+                    <div class="input-group-cyber">
+                        <input type="text" id="security-code-input" placeholder="Ingresa el código aquí..." autocomplete="off" maxlength="30">
+                        <button type="button" class="btn-cyber" id="btn-verify-code">
+                            <i class="fa-solid fa-shield-halved"></i> VERIFICAR
+                        </button>
+                    </div>
+                    <div class="code-feedback" id="code-feedback"></div>
+                </div>
+
+                <div class="threat-footer-info">
+                    <p><i class="fa-solid fa-lock"></i> <strong>Nota:</strong> Cada intento incorrecto descontará <strong>30 segundos</strong> a tu contador.</p>
+                    <p class="code-hint-text"><i class="fa-solid fa-circle-question"></i> Pista: Busca la cita sagrada sobre la creación del hombre y la mujer...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Salvación: PASAJE BÍBLICO DE GÉNESIS 1:27 -->
+    <div class="salvation-overlay" id="salvation-overlay" style="display: none;">
+        <div class="salvation-card">
+            <div class="salvation-badge"><i class="fa-solid fa-shield-cat"></i> ¡INFORMACIÓN ASEGURADA Y SALVADA!</div>
+            <h2 class="salvation-title">✨ Génesis 1:27 ✨</h2>
+            
+            <div class="bible-verse-box">
+                <i class="fa-solid fa-quote-left quote-icon"></i>
+                <p class="bible-verse-text" id="bible-verse-text">
+                    "Y creó Dios al hombre a su imagen, a imagen de Dios lo creó; varón y hembra los creó"
+                </p>
+                <i class="fa-solid fa-quote-right quote-icon text-right"></i>
+            </div>
+
+            <div class="salvation-footer">
+                <p class="salvation-status-text"><i class="fa-solid fa-circle-check"></i> Tu sistema ha sido restaurado e inmunizado exitosamente.</p>
+                <button type="button" class="btn btn-primary btn-salvation-close" id="btn-close-salvation">
+                    <i class="fa-solid fa-house"></i> Volver al Panel Principal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>
